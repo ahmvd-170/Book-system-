@@ -33,8 +33,7 @@ a { color: inherit; text-decoration: none; }
 .logo { color: white; margin: 0; }
 .navbar nav { display: flex; flex-wrap: wrap; justify-content: center; }
 .navbar nav a { padding: 8px 12px; border-radius: 8px; border-bottom: 3px solid transparent; transition: all 0.3s; }
-.navbar nav a:hover { background: rgba(255, 255, 255, 0.15); border-bottom-color: var(--gold); }
-.navbar nav a.active { border-bottom-color: var(--gold); }
+.navbar nav a:hover { background: rgba(255, 255, 255, 0.15); }
 #cartCount { background: var(--gold); border-radius: 10px; padding: 0 7px; font-size: 13px; }
 @media (max-width: 1100px) { .navbar { grid-template-columns: 1fr; text-align: center; } }
 
@@ -68,6 +67,7 @@ th { background: #F1F5F9; }
 .card-info { padding: 12px; }
 .card-info h3 { font-size: 16px; }
 .card-btns { display: flex; gap: 6px; }
+.card-btns .btn { flex: 1; }
 .author { color: var(--gray); font-size: 14px; }
 .stars { color: var(--gold); }
 .price { color: var(--primary); font-weight: bold; margin: 6px 0; }
@@ -81,6 +81,5 @@ th { background: #F1F5F9; }
 .big-cover { height: 380px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; border-radius: 8px; color: white; font-size: 24px; font-weight: bold; }
 .big-price { font-size: 26px; font-weight: bold; color: var(--primary); margin: 10px 0; }
 .buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0; }
-.review { border-bottom: var(--border); padding: 10px 0; }
 
 @media (max-width: 700px) { .details { grid-template-columns: 1fr; } }
