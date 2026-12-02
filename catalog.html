@@ -26,12 +26,6 @@
 
     <div class="top-bar">
       <input type="text" id="search" placeholder="ابحث بالعنوان أو المؤلف" oninput="showBooks()">
-      <select id="sort" onchange="showBooks()">
-        <option value="new">الأحدث</option>
-        <option value="low">الأقل سعرًا</option>
-        <option value="high">الأعلى سعرًا</option>
-        <option value="rate">الأعلى تقييمًا</option>
-      </select>
     </div>
 
     <div class="layout">
@@ -43,20 +37,6 @@
         <label><input type="checkbox" class="cat" value="سيرة ذاتية" onchange="showBooks()"> سيرة ذاتية</label>
         <label><input type="checkbox" class="cat" value="تاريخ" onchange="showBooks()"> تاريخ</label>
         <label><input type="checkbox" class="cat" value="تطوير الذات" onchange="showBooks()"> تطوير الذات</label>
-
-        <label>أقصى سعر: <span id="priceText">400</span> ج.م
-          <input type="range" id="price" min="100" max="400" step="10" value="400" oninput="showBooks()">
-        </label>
-
-        <label>التقييم
-          <select id="rating" onchange="showBooks()">
-            <option value="0">الكل</option>
-            <option value="5">5 نجوم</option>
-            <option value="4">4 نجوم فأكثر</option>
-          </select>
-        </label>
-
-        <label><input type="checkbox" id="available" onchange="showBooks()"> المتوفرة فقط</label>
       </aside>
 
       <section>
@@ -68,7 +48,7 @@
   </main>
 
   <footer class="footer">
-    <p>© 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
+    <p>@ 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
   </footer>
 
   <script src="catalog.js"></script>
