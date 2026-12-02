@@ -46,22 +46,6 @@ function addToCart(id, qty) {
   alert("تمت إضافة الكتاب إلى العربة");
 }
 
-// قائمة الأمنيات
-function getWish() {
-  return JSON.parse(localStorage.getItem("wish")) || [];
-}
-
-function toggleWish(id) {
-  let wish = getWish();
-  if (wish.includes(id)) {
-    wish = wish.filter(function (x) { return x != id; });
-  } else {
-    wish.push(id);
-  }
-  localStorage.setItem("wish", JSON.stringify(wish));
-  alert("تم تحديث قائمة الأمنيات");
-}
-
 // بطاقة الكتاب (بتتستخدم في الرئيسية والكتالوج والتفاصيل)
 function bookCard(b) {
   const badge = b.stock > 0 ? '<span class="badge green">متوفر</span>' : '<span class="badge red">نفد</span>';
@@ -75,7 +59,6 @@ function bookCard(b) {
     '<p class="price">' + b.price + ' ج.م ' + badge + '</p>' +
     '<div class="card-btns">' +
     '<button class="btn gold" ' + disabled + ' onclick="addToCart(' + b.id + ', 1)">أضف للعربة</button>' +
-    '<button class="btn light" onclick="toggleWish(' + b.id + ')">♡</button>' +
     '</div></div></div>';
 }
 
@@ -118,36 +101,6 @@ function changeQty(n) {
 function addThis() {
   addToCart(book.id, qty);
 }
-
-// المراجعات
-const reviews = [
-  { name: "منى السيد", stars: 5, text: "قراءة ممتعة، أنصح بها." },
-  { name: "كريم عادل", stars: 4, text: "أسلوب رائع لكن النهاية متسرعة." }
-];
-
-function showReviews() {
-  let html = "";
-  let sum = 0;
-  reviews.forEach(function (r) {
-    sum += r.stars;
-    html += '<div class="review"><b>' + r.name + '</b> <span class="stars">' + stars(r.stars) + "</span><p>" + r.text + "</p></div>";
-  });
-  document.getElementById("reviews").innerHTML = html;
-  document.getElementById("average").innerHTML = "متوسط التقييم: <b>" + (sum / reviews.length).toFixed(1) + "</b> من 5 (" + reviews.length + " مراجعات)";
-}
-
-function addReview(e) {
-  e.preventDefault();
-  reviews.unshift({
-    name: "أنت",
-    stars: Number(document.getElementById("reviewStars").value),
-    text: document.getElementById("reviewText").value
-  });
-  showReviews();
-  e.target.reset();
-}
-
-showReviews();
 
 // كتب مشابهة: أول 4 كتب غير الكتاب الحالي
 let similar = "";
