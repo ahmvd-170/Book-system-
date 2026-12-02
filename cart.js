@@ -92,16 +92,4 @@ function clearCart() {
   showCart();
 }
 
-function applyPromo() {
-  const code = document.getElementById("promo").value.toUpperCase();
-  if (code == "BOOK20") {
-    localStorage.setItem("promo", 0.2);
-    document.getElementById("promoMsg").innerText = "تم تفعيل خصم 20%";
-  } else {
-    localStorage.setItem("promo", 0);
-    document.getElementById("promoMsg").innerText = "الكود غير صحيح (جرّب BOOK20)";
-  }
-  showCart();
-}
-
 showCart();
