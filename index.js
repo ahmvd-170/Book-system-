@@ -42,22 +42,6 @@ function addToCart(id, qty) {
   alert("تمت إضافة الكتاب إلى العربة");
 }
 
-// قائمة الأمنيات
-function getWish() {
-  return JSON.parse(localStorage.getItem("wish")) || [];
-}
-
-function toggleWish(id) {
-  let wish = getWish();
-  if (wish.includes(id)) {
-    wish = wish.filter(function (x) { return x != id; });
-  } else {
-    wish.push(id);
-  }
-  localStorage.setItem("wish", JSON.stringify(wish));
-  alert("تم تحديث قائمة الأمنيات");
-}
-
 // بطاقة الكتاب (بتتستخدم في الرئيسية والكتالوج والتفاصيل)
 function bookCard(b) {
   const badge = b.stock > 0 ? '<span class="badge green">متوفر</span>' : '<span class="badge red">نفد</span>';
@@ -71,7 +55,6 @@ function bookCard(b) {
     '<p class="price">' + b.price + ' ج.م ' + badge + '</p>' +
     '<div class="card-btns">' +
     '<button class="btn gold" ' + disabled + ' onclick="addToCart(' + b.id + ', 1)">أضف للعربة</button>' +
-    '<button class="btn light" onclick="toggleWish(' + b.id + ')">♡</button>' +
     '</div></div></div>';
 }
 
