@@ -42,22 +42,6 @@ function addToCart(id, qty) {
   alert("تمت إضافة الكتاب إلى العربة");
 }
 
-// قائمة الأمنيات
-function getWish() {
-  return JSON.parse(localStorage.getItem("wish")) || [];
-}
-
-function toggleWish(id) {
-  let wish = getWish();
-  if (wish.includes(id)) {
-    wish = wish.filter(function (x) { return x != id; });
-  } else {
-    wish.push(id);
-  }
-  localStorage.setItem("wish", JSON.stringify(wish));
-  alert("تم تحديث قائمة الأمنيات");
-}
-
 // بطاقة الكتاب (بتتستخدم في الرئيسية والكتالوج والتفاصيل)
 function bookCard(b) {
   const badge = b.stock > 0 ? '<span class="badge green">متوفر</span>' : '<span class="badge red">نفد</span>';
@@ -71,7 +55,6 @@ function bookCard(b) {
     '<p class="price">' + b.price + ' ج.م ' + badge + '</p>' +
     '<div class="card-btns">' +
     '<button class="btn gold" ' + disabled + ' onclick="addToCart(' + b.id + ', 1)">أضف للعربة</button>' +
-    '<button class="btn light" onclick="toggleWish(' + b.id + ')">♡</button>' +
     '</div></div></div>';
 }
 
@@ -92,11 +75,6 @@ document.querySelectorAll(".cat").forEach(function (box) {
 
 function showBooks() {
   const text = document.getElementById("search").value;
-  const maxPrice = Number(document.getElementById("price").value);
-  const minRating = Number(document.getElementById("rating").value);
-  const onlyAvailable = document.getElementById("available").checked;
-  const sort = document.getElementById("sort").value;
-  document.getElementById("priceText").innerText = maxPrice;
 
   // التصنيفات المختارة
   const cats = [];
@@ -108,15 +86,8 @@ function showBooks() {
   const result = books.filter(function (b) {
     const matchText = b.title.includes(text) || b.author.includes(text);
     const matchCat = cats.length == 0 || cats.includes(b.category);
-    const matchStock = !onlyAvailable || b.stock > 0;
-    return matchText && matchCat && matchStock && b.price <= maxPrice && b.rating >= minRating;
+    return matchText && matchCat;
   });
-
-  // الترتيب
-  if (sort == "low") result.sort(function (a, b) { return a.price - b.price; });
-  if (sort == "high") result.sort(function (a, b) { return b.price - a.price; });
-  if (sort == "rate") result.sort(function (a, b) { return b.rating - a.rating; });
-  if (sort == "new") result.sort(function (a, b) { return b.id - a.id; });
 
   // الترقيم
   const pages = Math.ceil(result.length / perPage);
